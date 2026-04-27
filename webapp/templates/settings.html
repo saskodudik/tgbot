@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College App - Налаштування</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="settings">
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <span class="badge">Settings</span>
+        <h1 class="app-title">Налаштування</h1>
+        <p class="header-meta">Оновіть групу, профіль та сповіщення.</p>
+      </div>
+      <img class="app-logo" src="{{ url_for('static', filename='logo.png') }}" alt="Логотип коледжу" />
+    </header>
+
+    <section id="profile" class="card">
+      <div class="card-header">
+        <h2 class="section-title">Профіль</h2>
+        <span class="badge">Student</span>
+      </div>
+      <div class="info-row">
+        <div class="icon-circle"><i data-lucide="user"></i></div>
+        <div>
+          <div class="section-title" style="margin:0">Ваш профіль у Telegram</div>
+          <div class="subtle">Дані оновлюються автоматично</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="group" class="card">
+      <div class="card-header">
+        <h2 class="section-title">Моя група</h2>
+        <span class="badge">Group</span>
+      </div>
+      <label for="groupSelect">Ваша група</label>
+      <select id="groupSelect"></select>
+      <div class="quick-actions">
+        <button id="saveGroupBtn" class="primary-btn">Зберегти</button>
+      </div>
+      <p id="settingsStatus" class="subtle"></p>
+    </section>
+
+    <section id="notifications" class="card">
+      <div class="card-header">
+        <h2 class="section-title">Налаштування</h2>
+        <span class="badge">UX</span>
+      </div>
+      <div class="settings-list">
+        <div class="settings-item">
+          <div class="label">
+            <div class="icon-circle"><i data-lucide="moon"></i></div>
+            <div>
+              <div>Тема</div>
+              <div class="hint">Light / Dark режим</div>
+            </div>
+          </div>
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Theme settings"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div class="settings-item">
+          <div class="label">
+            <div class="icon-circle"><i data-lucide="info"></i></div>
+            <div>
+              <div>Про додаток</div>
+              <div class="hint">Версія, підтримка, політика</div>
+            </div>
+          </div>
+          <button id="aboutBtn" class="icon-btn" type="button" aria-label="About"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div id="aboutContainer" class="subtle hidden"></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a href="/"><i data-lucide="home"></i><span>Головна</span></a>
+      <a href="/schedule"><i data-lucide="calendar"></i><span>Розклад</span></a>
+      <a class="active" href="/settings"><i data-lucide="settings"></i><span>Налаштування</span></a>
+      <a id="adminTab" class="hidden" href="/admin"><i data-lucide="shield"></i><span>Адмін</span></a>
+    </nav>
+  </main>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

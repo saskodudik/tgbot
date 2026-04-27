@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College App - Розклад</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="schedule">
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <span class="badge">Schedule</span>
+        <h1 class="app-title">Розклад</h1>
+        <p id="scheduleStatus" class="header-meta">Оберіть підвкладку для перегляду.</p>
+      </div>
+      <img class="app-logo" src="{{ url_for('static', filename='logo.png') }}" alt="Логотип коледжу" />
+    </header>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button id="tabLessons" class="tab-btn active" type="button">Розклад занять</button>
+        <button id="tabBells" class="tab-btn" type="button">Розклад дзвінків</button>
+      </div>
+    </section>
+
+    <section id="lessonsPanel" class="card tab-panel active-panel">
+      <div class="card-header">
+        <h2 class="section-title">Розклад занять</h2>
+        <span class="badge">Group</span>
+      </div>
+      <h3 id="scheduleTitle" class="section-title">Розклад</h3>
+      <div class="schedule-preview" id="schedulePreview">
+        <p>Завантаження розкладу...</p>
+      </div>
+    </section>
+
+    <section id="bellsPanel" class="card tab-panel hidden">
+      <div class="card-header">
+        <h2 class="section-title">Розклад дзвінків</h2>
+        <span class="badge">Updates</span>
+      </div>
+      <div class="schedule-preview" id="bellSchedulePreview">
+        <p>Завантаження розкладу дзвінків...</p>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a href="/"><i data-lucide="home"></i><span>Головна</span></a>
+      <a class="active" href="/schedule"><i data-lucide="calendar"></i><span>Розклад</span></a>
+      <a href="/settings"><i data-lucide="settings"></i><span>Налаштування</span></a>
+      <a id="adminTab" class="hidden" href="/admin"><i data-lucide="shield"></i><span>Адмін</span></a>
+    </nav>
+  </main>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

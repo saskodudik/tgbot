@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College App - Головна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="home" data-college-site="{{ college_site }}">
+  <!-- Анімація завантаження -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <h2 class="loading-text">Завантаження системи</h2>
+      <p class="loading-subtext">Пліз, зачекайте...</p>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <span class="badge">Telegram Web App</span>
+        <h1 class="app-title">Головна</h1>
+        <p id="userMeta" class="header-meta">Завантаження профілю...</p>
+      </div>
+      <img class="app-logo" src="{{ url_for('static', filename='logo.png') }}" alt="Логотип коледжу" />
+    </header>
+
+    <section class="card glass">
+      <div class="card-header">
+        <h2 class="section-title">Швидкий доступ</h2>
+        <span class="badge">Hot</span>
+      </div>
+      <div class="action-grid">
+        <a class="action-card primary" href="/changes">
+          <div class="icon-circle"><i data-lucide="sparkles"></i></div>
+          <span>Зміни</span>
+          <small class="subtle">Оновлення на завтра</small>
+        </a>
+        <div class="week-type-anchor">
+          <button id="weekTypeCard" class="action-card action-card-button" type="button">
+            <div class="icon-circle"><i data-lucide="repeat-2"></i></div>
+            <span>Чисельник / Знаменник</span>
+            <small class="subtle">Показати активний тиждень</small>
+          </button>
+          <div id="weekTypeInfoHome" class="week-status week-status-popover hidden">
+            <p id="weekTypeQuickLabel">Визначаємо поточний тиждень...</p>
+          </div>
+        </div>
+        <a class="action-card" href="/schedule">
+          <div class="icon-circle"><i data-lucide="calendar"></i></div>
+          <span>Переглянути розклад</span>
+          <small class="subtle">Пари, дзвінки, зміни</small>
+        </a>
+        <a class="action-card" href="/settings#group">
+          <div class="icon-circle"><i data-lucide="users"></i></div>
+          <span>Моя група</span>
+          <small class="subtle">Зміна та статус</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Корисна інформація</h2>
+        <span class="badge">Info</span>
+      </div>
+      <div class="action-grid">
+        <a id="collegeSiteLink" class="action-card" href="{{ college_site }}" target="_blank" rel="noopener noreferrer">
+          <div class="icon-circle"><i data-lucide="globe"></i></div>
+          <span>Сайт коледжу</span>
+          <small class="subtle">Офіційні новини, контакти, документи</small>
+        </a>
+        <a class="action-card" href="https://moodle.vvpc.com.ua/" target="_blank" rel="noopener noreferrer">
+          <div class="icon-circle"><i data-lucide="book-open"></i></div>
+          <span>Електронна бібліотека</span>
+          <small class="subtle">Доступ до матеріалів у Moodle</small>
+        </a>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a class="active" href="/"><i data-lucide="home"></i><span>Головна</span></a>
+      <a href="/schedule"><i data-lucide="calendar"></i><span>Розклад</span></a>
+      <a href="/settings"><i data-lucide="settings"></i><span>Налаштування</span></a>
+      <a id="adminTab" class="hidden" href="/admin"><i data-lucide="shield"></i><span>Адмін</span></a>
+    </nav>
+  </main>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

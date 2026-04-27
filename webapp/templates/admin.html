@@ -1,0 +1,175 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College App - Адмін</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-page="admin" data-main-admin-id="{{ main_admin_id }}">
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <span class="badge">Admin</span>
+        <h1 class="app-title">Адмін панель</h1>
+        <p id="adminStatus" class="header-meta">Керування групами, розкладом та розсилкою.</p>
+      </div>
+      <img class="app-logo" src="{{ url_for('static', filename='logo.png') }}" alt="Логотип коледжу" />
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Групи</h2>
+        <span class="badge">Manage</span>
+      </div>
+      <div class="inline-row">
+        <input id="newGroupName" type="text" placeholder="Назва групи" />
+        <button id="addGroupBtn" class="primary-btn">Створити</button>
+      </div>
+      <div class="inline-row">
+        <select id="deleteGroupSelect"></select>
+        <button id="deleteGroupBtn" class="danger-btn">Видалити</button>
+      </div>
+    </section>
+
+    <section class="card" id="addAdminCard">
+      <div class="card-header">
+        <h2 class="section-title">Адміни</h2>
+        <span class="badge">Access</span>
+      </div>
+      <div class="inline-row">
+        <input id="newAdminId" type="text" placeholder="Telegram ID" />
+        <button id="addAdminBtn" class="primary-btn">Додати</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Розклад занять</h2>
+        <span class="badge">Upload</span>
+      </div>
+      <p class="subtle">JPG, JPEG, PNG, WEBP до 5MB</p>
+      <select id="scheduleGroupSelect"></select>
+      <input id="scheduleImageInput" type="file" accept=".jpg,.jpeg,.png,.webp" />
+      <div class="quick-actions">
+        <button id="uploadScheduleBtn" class="primary-btn">Завантажити / Замінити</button>
+        <button id="deleteScheduleBtn" class="danger-btn">Видалити</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Розклад дзвінків</h2>
+        <span class="badge">Bells</span>
+      </div>
+      <input id="bellImageInput" type="file" accept=".jpg,.jpeg,.png,.webp" />
+      <div class="quick-actions">
+        <button id="uploadBellBtn" class="primary-btn">Завантажити / Замінити</button>
+        <button id="deleteBellBtn" class="danger-btn">Видалити</button>
+      </div>
+      <div id="bellAdminPreview" class="schedule-preview">
+        <p>Фото розкладу дзвінків не завантажено.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Зміни на завтра</h2>
+        <span class="badge">Updates</span>
+      </div>
+      <input id="changesImageInput" type="file" accept=".jpg,.jpeg,.png,.webp" />
+      <div class="quick-actions">
+        <button id="uploadChangesBtn" class="primary-btn">Завантажити зміни</button>
+      </div>
+      <div id="changesAdminPreview" class="schedule-preview">
+        <p>Фото змін не завантажено.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Масова розсилка</h2>
+        <span class="badge">Broadcast</span>
+      </div>
+      <select id="broadcastTarget">
+        <option value="all">Розсилка всім</option>
+        <option value="group">Розсилка по групі</option>
+        <option value="course">Розсилка по курсу</option>
+      </select>
+      <select id="broadcastGroupSelect" class="hidden"></select>
+      <select id="broadcastCourseSelect" class="hidden">
+        <option value="1">Курс 1</option>
+        <option value="2">Курс 2</option>
+        <option value="3">Курс 3</option>
+        <option value="4">Курс 4</option>
+      </select>
+      <select id="broadcastMode">
+        <option value="photo_text">Фото + текст</option>
+        <option value="text">Тільки текст</option>
+        <option value="photo">Тільки фото</option>
+      </select>
+      <textarea id="broadcastText" rows="4" placeholder="Текст повідомлення"></textarea>
+      <input id="broadcastImageInput" type="file" accept=".jpg,.jpeg,.png,.webp" />
+      <button id="broadcastBtn" class="primary-btn">Надіслати</button>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="section-title">Студенти</h2>
+        <span class="badge">Roster</span>
+      </div>
+      <div class="settings-list">
+        <div class="settings-item">
+          <div class="label">
+            <div class="icon-circle"><i data-lucide="list"></i></div>
+            <div>
+              <div>Список студентів</div>
+              <div class="hint">Перегляд списку</div>
+            </div>
+          </div>
+          <button id="listStudentsBtn" class="icon-btn" type="button"><i data-lucide="chevron-right"></i></button>
+        </div>
+        <div class="settings-item">
+          <div class="label">
+            <div class="icon-circle"><i data-lucide="shield"></i></div>
+            <div>
+              <div>Список адмінів</div>
+              <div class="hint">Перегляд доступів</div>
+            </div>
+          </div>
+          <button id="listAdminsBtn" class="icon-btn" type="button"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div id="studentsListContainer" class="settings-list hidden"></div>
+      <div id="adminsListContainer" class="settings-list hidden"></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a href="/"><i data-lucide="home"></i><span>Головна</span></a>
+      <a href="/schedule"><i data-lucide="calendar"></i><span>Розклад</span></a>
+      <a href="/settings"><i data-lucide="settings"></i><span>Налаштування</span></a>
+      <a class="active" href="/admin"><i data-lucide="shield"></i><span>Адмін</span></a>
+    </nav>
+  </main>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-card">
+      <h3 class="section-title">Підтвердження дії</h3>
+      <p class="subtle">Ви впевнені, що хочете виконати цю дію?</p>
+      <div class="quick-actions">
+        <button class="secondary-btn" type="button">Скасувати</button>
+        <button class="danger-btn" type="button">Підтвердити</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
